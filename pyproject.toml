@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mateng"
+version = "0.1.0"
+description = "A Python package scaffold for mateng."
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [
+  { name = "mateng-asy" }
+]
+dependencies = []
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8",
+  "ruff>=0.5"
+]
+
+[project.scripts]
+mateng = "mateng.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
